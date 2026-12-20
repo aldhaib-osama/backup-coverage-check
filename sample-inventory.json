@@ -1,0 +1,25 @@
+{
+  "resources": [
+    {"arn": "arn:aws:ec2:eu-west-1:111122223333:volume/vol-0a1b2c3d", "type": "EBS", "tags": {"backup": "daily", "env": "prod"}},
+    {"arn": "arn:aws:rds:eu-west-1:111122223333:db:orders", "type": "RDS", "tags": {"backup": "daily", "env": "prod"}},
+    {"arn": "arn:aws:ec2:eu-west-1:111122223333:volume/vol-0e4f5a6b", "type": "EBS", "tags": {"env": "prod"}},
+    {"arn": "arn:aws:dynamodb:eu-west-1:111122223333:table/sessions", "type": "DynamoDB", "tags": {"env": "prod"}},
+    {"arn": "arn:aws:efs:eu-west-1:111122223333:file-system/fs-0123", "type": "EFS", "tags": {"backup": "weekly"}}
+  ],
+  "plans": [
+    {
+      "name": "daily-prod",
+      "rules": [
+        {"resource_types": ["EBS", "RDS"], "target_tags": {"backup": "daily"}},
+        {"resource_types": ["EBS"], "target_tags": {"backup": "monthly"}}
+      ],
+      "lifecycle": {"delete_after_days": 35}
+    },
+    {
+      "name": "weekly-shared",
+      "rules": [
+        {"resource_types": ["EFS"], "target_tags": {"backup": "weekly"}}
+      ]
+    }
+  ]
+}
